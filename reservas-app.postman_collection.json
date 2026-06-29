@@ -1,0 +1,594 @@
+{
+  "info": {
+    "name": "Reservas App",
+    "_postman_id": "reservas-app-collection",
+    "description": "Colección completa de endpoints para la API de Reservas App (Laravel + PostgreSQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reserva_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Registrar usuario",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) {",
+                  "    pm.collectionVariables.set('token', json.token);",
+                  "    console.log('Token guardado:', json.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Roberto Maciel\",\n  \"email\": \"roberto@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": ["{{base_url}}"],
+              "path": ["register"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 - Registro exitoso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Roberto Maciel\",\n  \"email\": \"roberto@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["register"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Roberto Maciel\",\n    \"email\": \"roberto@example.com\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T10:00:00.000000Z\"\n  },\n  \"token\": \"1|abc123token456def789\"\n}"
+            },
+            {
+              "name": "422 - Validación fallida",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"\",\n  \"email\": \"no-es-un-email\",\n  \"password\": \"123\",\n  \"password_confirmation\": \"456\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["register"]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The name field is required.\",\n  \"errors\": {\n    \"name\": [\"The name field is required.\"],\n    \"email\": [\"The email field must be a valid email address.\"],\n    \"password\": [\"The password field must be at least 8 characters.\", \"The password field confirmation does not match.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.token) {",
+                  "    pm.collectionVariables.set('token', json.token);",
+                  "    console.log('Token guardado:', json.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"roberto@example.com\",\n  \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": ["{{base_url}}"],
+              "path": ["login"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Login exitoso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"roberto@example.com\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Roberto Maciel\",\n    \"email\": \"roberto@example.com\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T10:00:00.000000Z\"\n  },\n  \"token\": \"1|abc123token456def789\"\n}"
+            },
+            {
+              "name": "422 - Credenciales incorrectas",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"roberto@example.com\",\n  \"password\": \"wrongpassword\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["login"]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Credenciales incorrectas.\",\n  \"errors\": {\n    \"email\": [\"Credenciales incorrectas.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Mi perfil (me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": ["{{base_url}}"],
+              "path": ["me"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Perfil del usuario",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": ["{{base_url}}"],
+                  "path": ["me"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Roberto Maciel\",\n    \"email\": \"roberto@example.com\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T10:00:00.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "401 - Sin autenticación",
+              "originalRequest": {
+                "method": "GET",
+                "header": [{ "key": "Accept", "value": "application/json" }],
+                "url": {
+                  "raw": "{{base_url}}/me",
+                  "host": ["{{base_url}}"],
+                  "path": ["me"]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": ["{{base_url}}"],
+              "path": ["logout"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Logout exitoso",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/logout",
+                  "host": ["{{base_url}}"],
+                  "path": ["logout"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Sesión cerrada correctamente.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "Listar reservas",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reservas",
+              "host": ["{{base_url}}"],
+              "path": ["reservas"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Lista de reservas",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": 1,\n      \"usuario_id\": 1,\n      \"fecha\": \"2026-07-15 10:00\",\n      \"descripcion\": \"Reserva de sala de reuniones\",\n      \"estado\": \"pendiente\",\n      \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n      \"updated_at\": \"2026-06-15T10:00:00.000000Z\"\n    },\n    {\n      \"id\": 2,\n      \"usuario_id\": 1,\n      \"fecha\": \"2026-07-20 14:00\",\n      \"descripcion\": \"Reserva de auditorio\",\n      \"estado\": \"confirmada\",\n      \"created_at\": \"2026-06-15T11:00:00.000000Z\",\n      \"updated_at\": \"2026-06-15T12:00:00.000000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Crear reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "    pm.collectionVariables.set('reserva_id', json.data.id);",
+                  "    console.log('reserva_id guardado:', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-07-15 10:00\",\n  \"descripcion\": \"Reserva de sala de reuniones\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/reservas",
+              "host": ["{{base_url}}"],
+              "path": ["reservas"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 - Reserva creada",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fecha\": \"2026-07-15 10:00\",\n  \"descripcion\": \"Reserva de sala de reuniones\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/reservas",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"usuario_id\": 1,\n    \"fecha\": \"2026-07-15 10:00\",\n    \"descripcion\": \"Reserva de sala de reuniones\",\n    \"estado\": \"pendiente\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T10:00:00.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "422 - Validación fallida",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" },
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fecha\": \"15-07-2026\",\n  \"descripcion\": \"\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/reservas",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas"]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"The fecha field must match the format Y-m-d H:i.\",\n  \"errors\": {\n    \"fecha\": [\"The fecha field must match the format Y-m-d H:i.\"],\n    \"descripcion\": [\"The descripcion field is required.\"]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ver reserva por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reservas/{{reserva_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["reservas", "{{reserva_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Detalle de reserva",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas/1",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"usuario_id\": 1,\n    \"fecha\": \"2026-07-15 10:00\",\n    \"descripcion\": \"Reserva de sala de reuniones\",\n    \"estado\": \"pendiente\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T10:00:00.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "404 - Reserva no encontrada",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas/999",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas", "999"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Reserva no encontrada.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Confirmar reserva",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reservas/{{reserva_id}}/confirmar",
+              "host": ["{{base_url}}"],
+              "path": ["reservas", "{{reserva_id}}", "confirmar"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Reserva confirmada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas/1/confirmar",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas", "1", "confirmar"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"usuario_id\": 1,\n    \"fecha\": \"2026-07-15 10:00\",\n    \"descripcion\": \"Reserva de sala de reuniones\",\n    \"estado\": \"confirmada\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T12:00:00.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "404 - Reserva no encontrada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas/999/confirmar",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas", "999", "confirmar"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"Reserva no encontrada.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Cancelar reserva",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reservas/{{reserva_id}}/cancelar",
+              "host": ["{{base_url}}"],
+              "path": ["reservas", "{{reserva_id}}", "cancelar"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - Reserva cancelada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas/1/cancelar",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas", "1", "cancelar"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"usuario_id\": 1,\n    \"fecha\": \"2026-07-15 10:00\",\n    \"descripcion\": \"Reserva de sala de reuniones\",\n    \"estado\": \"cancelada\",\n    \"created_at\": \"2026-06-15T10:00:00.000000Z\",\n    \"updated_at\": \"2026-06-15T13:00:00.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "422 - Reserva ya cancelada",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  { "key": "Accept", "value": "application/json" },
+                  { "key": "Authorization", "value": "Bearer 1|abc123token456def789" }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/reservas/1/cancelar",
+                  "host": ["{{base_url}}"],
+                  "path": ["reservas", "1", "cancelar"]
+                }
+              },
+              "status": "Unprocessable Entity",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "body": "{\n  \"message\": \"La reserva ya se encuentra cancelada.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
