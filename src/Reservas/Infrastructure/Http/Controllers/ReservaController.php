@@ -40,7 +40,7 @@ class ReservaController extends Controller
             return response()->json(['error' => $e->getMessage()], 404);
         }
     }
-
+    #otro cambio
     public function store(CrearReservaRequest $request): JsonResponse
     {
         try {
