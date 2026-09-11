@@ -30,7 +30,7 @@ class ReservaController extends Controller
         $reservas = $this->obtenerReservas->execute();
         return response()->json(['data' => $reservas]);
     }
-
+    #comentario
     public function show(string $id): JsonResponse
     {
         try {
